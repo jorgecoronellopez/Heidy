@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Heidy - Feliz Día de la Novia</title>
+    <style>
+        /* --- Reset Universal --- */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* --- Centrado Principal --- */
+        body { 
+            background-color: #0d0d0d;
+            display: flex; 
+            justify-content: center; 
+            align-items: center; 
+            min-height: 100vh;
+            min-height: 100dvh;
+            width: 100%;
+            padding: 20px 15px;
+            font-family: 'Georgia', serif;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* --- Contenedor de Lluvia (Detrás de la tarjeta) --- */
+        #rain-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100vw;
+            height: 100vh;
+            pointer-events: none; /* Imposible de hacer clic para evitar fallos */
+            z-index: 1; /* Detrás de la tarjeta */
+            overflow: hidden;
+        }
+
+        /* Elementos que caen */
+        .falling-item {
+            position: absolute;
+            top: -50px;
+            user-select: none;
+            pointer-events: none;
+            animation: fall linear infinite;
+        }
+
+        .falling-heart {
+            color: #ff4d6d;
+            text-shadow: 0 0 8px rgba(255, 77, 109, 0.8);
+        }
+
+        .falling-name {
+            color: #ffb3c1;
+            font-weight: bold;
+            font-family: 'Georgia', serif;
+            text-shadow: 0 0 10px rgba(255, 179, 193, 0.9);
+            white-space: nowrap;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-50px) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.9;
+            }
+            90% {
+                opacity: 0.9;
+            }
+            100% {
+                transform: translateY(105vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* --- Tarjeta Principal Centrada --- */
+        .card { 
+            background: #141419; /* Fondo oscuro sólido y elegante */
+            padding: clamp(25px, 5vw, 40px);
+            border-radius: 20px; 
+            border: 1px solid rgba(255, 77, 109, 0.4);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.8), 0 0 20px rgba(255, 77, 109, 0.2); 
+            text-align: center; /* Garantiza centrado de todos los textos */
+            max-width: 450px; 
+            width: 100%; 
+            margin: auto;
+            position: relative;
+            z-index: 10; /* Siempre por encima de la lluvia */
+        }
+
+        /* --- Títulos y Párrafos Centrados --- */
+        h1 { 
+            color: #ff4d6d; 
+            margin-bottom: 15px; 
+            font-size: clamp(1.5em, 5vw, 2.1em); 
+            text-align: center;
+            text-shadow: 0 0 10px rgba(255, 77, 109, 0.4);
+        }
+
+        p { 
+            color: #e0e0e0; 
+            font-size: clamp(0.95em, 3.5vw, 1.1em); 
+            margin-bottom: 25px; 
+            line-height: 1.5;
+            text-align: center;
+        }
+
+        /* --- Botón Centrado --- */
+        button { 
+            background: linear-gradient(135deg, #ff4d6d, #c9184a); 
+            color: white; 
+            border: none; 
+            padding: 14px 28px; 
+            border-radius: 12px; 
+            cursor: pointer; 
+            font-size: clamp(1em, 4vw, 1.15em); 
+            font-weight: bold; 
+            transition: transform 0.2s, box-shadow 0.2s; 
+            box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+            display: inline-block;
+            margin: 0 auto;
+        }
+
+        button:active { 
+            transform: scale(0.98);
+        }
+
+        /* --- Mensaje Oculto --- */
+        #mensaje { 
+            display: none; 
+            margin-top: 25px; 
+            color: #f0f0f0; 
+            font-size: clamp(0.95em, 3.8vw, 1.1em); 
+            line-height: 1.6; 
+            border-top: 2px dashed rgba(255, 77, 109, 0.4); 
+            padding-top: 20px; 
+            text-align: center;
+            animation: fadeIn 0.8s ease-out forwards; 
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .heart { 
+            color: #ff4d6d; 
+            font-size: 1.8em; 
+            margin-top: 15px; 
+            text-align: center;
+        }
+
+        /* --- Anillo Animado --- */
+        .contenedor-anillo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: 20px;
+            font-size: clamp(2.5em, 10vw, 3.8em);
+            filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.5));
+        }
+
+        .anillo {
+            display: inline-block;
+            animation: rotarAnillo 6s infinite linear, balancearAnillo 3s infinite ease-in-out;
+            transform-origin: center;
+        }
+
+        @keyframes rotarAnillo {
+            0% { transform: rotateY(0deg) rotateX(10deg); }
+            100% { transform: rotateY(360deg) rotateX(10deg); }
+        }
+
+        @keyframes balancearAnillo {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-8px); }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Lluvia detrás de la tarjeta -->
+    <div id="rain-container"></div>
+
+    <!-- Tarjeta Principal -->
+    <div class="card">
+        <h1>¡Feliz Día de la Novia, Heidy! 💖</h1>
+        <p>Tengo una sorpresa digital muy especial para ti...</p>
+        
+        <button id="btn-sorpresa" onclick="mostrarMensaje()">Abre aqui amors </button>
+        
+        <div id="mensaje">
+            ¡Feliz Día a la novia mas hermosa y bella del mundo mundial Heidy♥️! 
+De momento es digital😅 pero pronto sera de verdad el 💍, es así para que nunca se raye, no te quede grande a tu dedito y sobre todo, para que no corras el riesgo de perderlo amors, Te amo en el mundo real y en el virtual😘
+            
+            <div class="heart">❤️</div>
+            
+            <div class="contenedor-anillo">
+                <span class="anillo">💍</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function mostrarMensaje() {
+            var msj = document.getElementById('mensaje');
+            var btn = document.getElementById('btn-sorpresa');
+            
+            if (msj) msj.style.display = 'block';
+            if (btn) btn.style.display = 'none';
+            
+            crearLluviaIntensa();
+        }
+
+        const rainContainer = document.getElementById('rain-container');
+        const heartSymbols = ['♥️', '💖', '💕', '💗', '❤️'];
+
+        function createFallingItem() {
+            if (!rainContainer) return;
+            
+            const item = document.createElement('div');
+            const isHeart = Math.random() > 0.4;
+
+            if (isHeart) {
+                item.classList.add('falling-item', 'falling-heart');
+                item.innerText = heartSymbols[Math.floor(Math.random() * heartSymbols.length)];
+                item.style.fontSize = (Math.random() * 12 + 14) + 'px';
+            } else {
+                item.classList.add('falling-item', 'falling-name');
+                item.innerText = 'Heidy';
+                item.style.fontSize = (Math.random() * 10 + 14) + 'px';
+            }
+
+            item.style.left = Math.random() * 95 + 'vw';
+            
+            const duration = Math.random() * 3 + 4; 
+            item.style.animationDuration = duration + 's';
+            
+            rainContainer.appendChild(item);
+
+            setTimeout(() => {
+                item.remove();
+            }, duration * 1000);
+        }
+
+        // Bucle continuo de lluvia
+        setInterval(createFallingItem, 300);
+
+        function crearLluviaIntensa() {
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createFallingItem, i * 60);
+            }
+        }
+    </script>
+</body>
+</html>
